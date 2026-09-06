@@ -1,0 +1,237 @@
+[26-Mar-2026 21:25:43 Africa/Cairo] Migration error in 002_add_barcodes.sql: SQLSTATE[HY000]: General error: 1 duplicate column name: barcode2
+[26-Mar-2026 21:25:43 Africa/Cairo] Migration error in 002_add_multi_unit_support.sql: SQLSTATE[HY000]: General error: 1 duplicate column name: pack_type
+[26-Mar-2026 21:25:43 Africa/Cairo] Migration error in 003_add_discount_to_purchase_invoices.sql: SQLSTATE[HY000]: General error: 1 duplicate column name: discount
+[26-Mar-2026 21:25:43 Africa/Cairo] Migration error in 003_returns_voids.sql: SQLSTATE[HY000]: General error: 1 duplicate column name: type
+[26-Mar-2026 21:25:43 Africa/Cairo] Migration error in 005_expiry_and_liquid.sql: SQLSTATE[HY000]: General error: 1 duplicate column name: expiry_date
+[26-Mar-2026 21:25:43 Africa/Cairo] Migration error in 006_customers_and_payments.sql: SQLSTATE[HY000]: General error: 1 duplicate column name: customer_id
+[26-Mar-2026 21:25:48 Africa/Cairo] Migration error in 002_add_barcodes.sql: SQLSTATE[HY000]: General error: 1 duplicate column name: barcode2
+[26-Mar-2026 21:25:48 Africa/Cairo] Migration error in 002_add_multi_unit_support.sql: SQLSTATE[HY000]: General error: 1 duplicate column name: pack_type
+[26-Mar-2026 21:25:48 Africa/Cairo] Migration error in 003_add_discount_to_purchase_invoices.sql: SQLSTATE[HY000]: General error: 1 duplicate column name: discount
+[26-Mar-2026 21:25:48 Africa/Cairo] Migration error in 003_returns_voids.sql: SQLSTATE[HY000]: General error: 1 duplicate column name: type
+[26-Mar-2026 21:25:48 Africa/Cairo] Migration error in 005_expiry_and_liquid.sql: SQLSTATE[HY000]: General error: 1 duplicate column name: expiry_date
+[26-Mar-2026 21:25:48 Africa/Cairo] Migration error in 006_customers_and_payments.sql: SQLSTATE[HY000]: General error: 1 duplicate column name: customer_id
+[26-Mar-2026 23:04:03 Africa/Cairo] PHP Notice:  Undefined index: invoice_id in D:\cashier_system\www\app\controllers\SupplierController.php on line 172
+[26-Mar-2026 23:05:15 Africa/Cairo] PHP Notice:  Undefined index: invoice_id in D:\cashier_system\www\app\controllers\SupplierController.php on line 172
+[26-Mar-2026 23:05:24 Africa/Cairo] PHP Notice:  Undefined index: invoice_id in D:\cashier_system\www\app\controllers\SupplierController.php on line 172
+[27-Mar-2026 01:00:33 Africa/Cairo] PHP Fatal error:  Uncaught PDOException: SQLSTATE[HY000]: General error: 1 a GROUP BY clause is required before HAVING in C:\cashier_system\www\app\repositories\CustomerRepository.php:42
+Stack trace:
+#0 C:\cashier_system\www\app\repositories\CustomerRepository.php(42): PDO->prepare('SELECT c.*, \n  ...')
+#1 C:\cashier_system\www\app\services\CustomerService.php(14): CustomerRepository->getAll('', true)
+#2 C:\cashier_system\www\app\controllers\CustomerController.php(16): CustomerService->getAll('', true)
+#3 C:\cashier_system\www\index.php(105): CustomerController->index()
+#4 {main}
+  thrown in C:\cashier_system\www\app\repositories\CustomerRepository.php on line 42
+[27-Mar-2026 01:48:18 Africa/Cairo] PHP Fatal error:  Uncaught PDOException: SQLSTATE[HY000]: General error: 1 a GROUP BY clause is required before HAVING in C:\cashier_system\www\app\repositories\CustomerRepository.php:42
+Stack trace:
+#0 C:\cashier_system\www\app\repositories\CustomerRepository.php(42): PDO->prepare('SELECT c.*, \n  ...')
+#1 C:\cashier_system\www\app\services\CustomerService.php(14): CustomerRepository->getAll('', true)
+#2 C:\cashier_system\www\app\controllers\CustomerController.php(16): CustomerService->getAll('', true)
+#3 C:\cashier_system\www\index.php(105): CustomerController->index()
+#4 {main}
+  thrown in C:\cashier_system\www\app\repositories\CustomerRepository.php on line 42
+[27-Mar-2026 01:55:17 Africa/Cairo] PHP Warning:  number_format() expects parameter 1 to be float, string given in C:\cashier_system\www\app\views\employees\index.php on line 26
+[27-Mar-2026 01:55:55 Africa/Cairo] PHP Warning:  number_format() expects parameter 1 to be float, string given in C:\cashier_system\www\app\views\employees\index.php on line 26
+[27-Mar-2026 01:56:47 Africa/Cairo] PHP Warning:  number_format() expects parameter 1 to be float, string given in C:\cashier_system\www\app\views\employees\index.php on line 26
+[28-Mar-2026 01:21:43 Africa/Cairo] PHP Warning:  number_format() expects parameter 1 to be float, string given in C:\cashier_system\www\app\views\employees\index.php on line 26
+[30-Mar-2026 13:48:47 Africa/Cairo] PHP Fatal error:  Uncaught PDOException: SQLSTATE[HY000]: General error: 1 a GROUP BY clause is required before HAVING in C:\cashier_system\www\app\repositories\CustomerRepository.php:42
+Stack trace:
+#0 C:\cashier_system\www\app\repositories\CustomerRepository.php(42): PDO->prepare('SELECT c.*, \n  ...')
+#1 C:\cashier_system\www\app\services\CustomerService.php(14): CustomerRepository->getAll('', true)
+#2 C:\cashier_system\www\app\controllers\CustomerController.php(16): CustomerService->getAll('', true)
+#3 C:\cashier_system\www\index.php(105): CustomerController->index()
+#4 {main}
+  thrown in C:\cashier_system\www\app\repositories\CustomerRepository.php on line 42
+[31-Mar-2026 03:27:07 Africa/Cairo] PHP Fatal error:  Uncaught PDOException: SQLSTATE[HY000]: General error: 1 a GROUP BY clause is required before HAVING in C:\cashier_system\www\app\repositories\CustomerRepository.php:42
+Stack trace:
+#0 C:\cashier_system\www\app\repositories\CustomerRepository.php(42): PDO->prepare('SELECT c.*, \n  ...')
+#1 C:\cashier_system\www\app\services\CustomerService.php(14): CustomerRepository->getAll('', true)
+#2 C:\cashier_system\www\app\controllers\CustomerController.php(16): CustomerService->getAll('', true)
+#3 C:\cashier_system\www\index.php(105): CustomerController->index()
+#4 {main}
+  thrown in C:\cashier_system\www\app\repositories\CustomerRepository.php on line 42
+[31-Mar-2026 03:37:32 Africa/Cairo] PHP Warning:  number_format() expects parameter 1 to be float, string given in C:\cashier_system\www\app\views\employees\index.php on line 26
+[31-Mar-2026 03:39:40 Africa/Cairo] PHP Warning:  number_format() expects parameter 1 to be float, string given in C:\cashier_system\www\app\views\employees\index.php on line 26
+[03-Apr-2026 22:23:50 Africa/Cairo] PHP Notice:  Undefined index: invoice_id in C:\cashier_system\www\app\controllers\SupplierController.php on line 172
+[05-Apr-2026 00:06:58 Africa/Cairo] PHP Warning:  number_format() expects parameter 1 to be float, string given in C:\cashier_system\www\app\views\employees\index.php on line 26
+[05-Apr-2026 03:13:41 Africa/Cairo] PHP Notice:  Undefined index: invoice_id in C:\cashier_system\www\app\controllers\SupplierController.php on line 172
+[05-Apr-2026 22:10:14 Africa/Cairo] PHP Notice:  Undefined index: invoice_id in C:\cashier_system\www\app\controllers\SupplierController.php on line 172
+[07-Apr-2026 22:32:25 Africa/Cairo] PHP Notice:  Undefined index: invoice_id in C:\cashier_system\www\app\controllers\SupplierController.php on line 172
+[10-Apr-2026 01:27:53 Africa/Cairo] PHP Notice:  Undefined index: invoice_id in C:\cashier_system\www\app\controllers\SupplierController.php on line 172
+[12-Apr-2026 16:32:27 Africa/Cairo] PHP Notice:  Undefined index: invoice_id in C:\cashier_system\www\app\controllers\SupplierController.php on line 172
+[12-Apr-2026 23:42:57 Africa/Cairo] PHP Notice:  Undefined index: invoice_id in C:\cashier_system\www\app\controllers\SupplierController.php on line 172
+[13-Apr-2026 00:21:25 Africa/Cairo] PHP Notice:  Undefined index: invoice_id in C:\cashier_system\www\app\controllers\SupplierController.php on line 172
+[13-Apr-2026 00:49:45 Africa/Cairo] PHP Warning:  number_format() expects parameter 1 to be float, string given in C:\cashier_system\www\app\views\employees\index.php on line 26
+[15-Apr-2026 21:56:10 Africa/Cairo] PHP Warning:  number_format() expects parameter 1 to be float, string given in C:\cashier_system\www\app\views\employees\index.php on line 26
+[17-Apr-2026 01:41:32 Africa/Cairo] PHP Notice:  Undefined index: invoice_id in C:\cashier_system\www\app\controllers\SupplierController.php on line 172
+[17-Apr-2026 01:50:09 Africa/Cairo] PHP Notice:  Undefined index: invoice_id in C:\cashier_system\www\app\controllers\SupplierController.php on line 172
+[17-Apr-2026 17:22:54 Africa/Cairo] PHP Notice:  Undefined index: invoice_id in C:\cashier_system\www\app\controllers\SupplierController.php on line 172
+[17-Apr-2026 19:52:36 Africa/Cairo] PHP Warning:  number_format() expects parameter 1 to be float, string given in C:\cashier_system\www\app\views\employees\index.php on line 26
+[17-Apr-2026 20:42:46 Africa/Cairo] PHP Notice:  Undefined index: invoice_id in C:\cashier_system\www\app\controllers\SupplierController.php on line 172
+[19-Apr-2026 16:03:11 Africa/Cairo] PHP Warning:  number_format() expects parameter 1 to be float, string given in C:\cashier_system\www\app\views\employees\index.php on line 26
+[19-Apr-2026 16:16:56 Africa/Cairo] PHP Notice:  Undefined index: invoice_id in C:\cashier_system\www\app\controllers\SupplierController.php on line 172
+[19-Apr-2026 18:28:59 Africa/Cairo] PHP Notice:  Undefined index: invoice_id in C:\cashier_system\www\app\controllers\SupplierController.php on line 172
+[19-Apr-2026 20:05:40 Africa/Cairo] PHP Warning:  number_format() expects parameter 1 to be float, string given in C:\cashier_system\www\app\views\employees\index.php on line 26
+[20-Apr-2026 15:07:30 Africa/Cairo] PHP Notice:  Undefined index: invoice_id in C:\cashier_system\www\app\controllers\SupplierController.php on line 172
+[23-Apr-2026 16:10:32 Africa/Cairo] PHP Notice:  Undefined index: invoice_id in C:\cashier_system\www\app\controllers\SupplierController.php on line 172
+[23-Apr-2026 16:54:18 Africa/Cairo] PHP Notice:  Undefined index: invoice_id in C:\cashier_system\www\app\controllers\SupplierController.php on line 172
+[23-Apr-2026 16:54:28 Africa/Cairo] PHP Notice:  Undefined index: invoice_id in C:\cashier_system\www\app\controllers\SupplierController.php on line 172
+[24-Apr-2026 18:36:09 Africa/Cairo] PHP Fatal error:  Uncaught PDOException: SQLSTATE[HY000]: General error: 1 a GROUP BY clause is required before HAVING in C:\cashier_system\www\app\repositories\CustomerRepository.php:42
+Stack trace:
+#0 C:\cashier_system\www\app\repositories\CustomerRepository.php(42): PDO->prepare('SELECT c.*, \n  ...')
+#1 C:\cashier_system\www\app\services\CustomerService.php(14): CustomerRepository->getAll('', true)
+#2 C:\cashier_system\www\app\controllers\CustomerController.php(16): CustomerService->getAll('', true)
+#3 C:\cashier_system\www\index.php(105): CustomerController->index()
+#4 {main}
+  thrown in C:\cashier_system\www\app\repositories\CustomerRepository.php on line 42
+[25-Apr-2026 14:14:26 Africa/Cairo] PHP Warning:  number_format() expects parameter 1 to be float, string given in C:\cashier_system\www\app\views\employees\index.php on line 26
+[25-Apr-2026 18:03:53 Africa/Cairo] PHP Notice:  Undefined index: invoice_id in C:\cashier_system\www\app\controllers\SupplierController.php on line 172
+[25-Apr-2026 18:04:00 Africa/Cairo] PHP Warning:  number_format() expects parameter 1 to be float, string given in C:\cashier_system\www\app\views\employees\index.php on line 26
+[26-Apr-2026 21:41:39 Africa/Cairo] PHP Notice:  Undefined index: invoice_id in C:\cashier_system\www\app\controllers\SupplierController.php on line 172
+[26-Apr-2026 21:43:32 Africa/Cairo] PHP Notice:  Undefined index: invoice_id in C:\cashier_system\www\app\controllers\SupplierController.php on line 172
+[26-Apr-2026 21:48:40 Africa/Cairo] PHP Notice:  Undefined index: invoice_id in C:\cashier_system\www\app\controllers\SupplierController.php on line 172
+[26-Apr-2026 21:54:11 Africa/Cairo] PHP Notice:  Undefined index: invoice_id in C:\cashier_system\www\app\controllers\SupplierController.php on line 172
+[28-Apr-2026 21:13:58 Africa/Cairo] PHP Notice:  Undefined index: invoice_id in C:\cashier_system\www\app\controllers\SupplierController.php on line 172
+[29-Apr-2026 16:07:55 Africa/Cairo] PHP Notice:  Undefined index: invoice_id in C:\cashier_system\www\app\controllers\SupplierController.php on line 172
+[01-May-2026 02:25:24 Africa/Cairo] PHP Warning:  number_format() expects parameter 1 to be float, string given in C:\Users\DELL\Videos\cashier_system\www\app\views\employees\index.php on line 26
+[01-May-2026 02:40:20 Africa/Cairo] PHP Warning:  number_format() expects parameter 1 to be float, string given in C:\Users\DELL\Videos\cashier_system\www\app\views\employees\index.php on line 26
+[01-May-2026 02:42:12 Africa/Cairo] PHP Warning:  number_format() expects parameter 1 to be float, string given in C:\Users\DELL\Videos\cashier_system\www\app\views\employees\index.php on line 26
+[01-May-2026 02:42:18 Africa/Cairo] PHP Warning:  number_format() expects parameter 1 to be float, string given in C:\Users\DELL\Videos\cashier_system\www\app\views\employees\index.php on line 26
+[01-May-2026 02:50:29 Africa/Cairo] PHP Warning:  number_format() expects parameter 1 to be float, string given in C:\Users\DELL\Videos\cashier_system\www\app\views\employees\index.php on line 26
+[01-May-2026 02:50:41 Africa/Cairo] PHP Warning:  number_format() expects parameter 1 to be float, string given in C:\Users\DELL\Videos\cashier_system\www\app\views\employees\index.php on line 26
+[01-May-2026 02:51:49 Africa/Cairo] PHP Warning:  number_format() expects parameter 1 to be float, string given in C:\Users\DELL\Videos\cashier_system\www\app\views\employees\index.php on line 26
+[01-May-2026 03:02:20 Africa/Cairo] PHP Warning:  number_format() expects parameter 1 to be float, string given in C:\Users\DELL\Videos\cashier_system\www\app\views\employees\index.php on line 26
+[01-May-2026 03:06:15 Africa/Cairo] PHP Warning:  number_format() expects parameter 1 to be float, string given in C:\Users\DELL\Videos\cashier_system\www\app\views\employees\index.php on line 26
+[01-May-2026 03:06:27 Africa/Cairo] PHP Warning:  number_format() expects parameter 1 to be float, string given in C:\Users\DELL\Videos\cashier_system\www\app\views\employees\index.php on line 26
+[01-May-2026 03:19:09 Africa/Cairo] PHP Warning:  number_format() expects parameter 1 to be float, string given in C:\Users\DELL\Videos\cashier_system\www\app\views\employees\index.php on line 26
+[01-May-2026 03:27:06 Africa/Cairo] PHP Warning:  number_format() expects parameter 1 to be float, string given in C:\Users\DELL\Videos\cashier_system\www\app\views\employees\index.php on line 26
+[01-May-2026 03:31:12 Africa/Cairo] PHP Warning:  number_format() expects parameter 1 to be float, string given in C:\Users\DELL\Videos\cashier_system\www\app\views\employees\index.php on line 26
+[01-May-2026 04:24:46 Africa/Cairo] PHP Warning:  number_format() expects parameter 1 to be float, string given in C:\Users\DELL\Videos\cashier_system\www\app\views\employees\index.php on line 26
+[01-May-2026 04:27:29 Africa/Cairo] PHP Warning:  number_format() expects parameter 1 to be float, string given in C:\Users\DELL\Videos\cashier_system\www\app\views\employees\index.php on line 26
+[01-May-2026 04:27:31 Africa/Cairo] PHP Warning:  number_format() expects parameter 1 to be float, string given in C:\Users\DELL\Videos\cashier_system\www\app\views\employees\index.php on line 26
+[01-May-2026 04:27:38 Africa/Cairo] PHP Warning:  number_format() expects parameter 1 to be float, string given in C:\Users\DELL\Videos\cashier_system\www\app\views\employees\index.php on line 26
+[01-May-2026 04:36:42 Africa/Cairo] PHP Warning:  number_format() expects parameter 1 to be float, string given in C:\Users\DELL\Videos\cashier_system\www\app\views\employees\index.php on line 26
+[01-May-2026 04:59:46 Africa/Cairo] PHP Warning:  number_format() expects parameter 1 to be float, string given in C:\Users\DELL\Videos\cashier_system\www\app\views\employees\index.php on line 26
+[01-May-2026 04:59:49 Africa/Cairo] PHP Warning:  number_format() expects parameter 1 to be float, string given in C:\Users\DELL\Videos\cashier_system\www\app\views\employees\index.php on line 26
+[01-May-2026 05:23:20 Africa/Cairo] PHP Warning:  number_format() expects parameter 1 to be float, string given in C:\Users\DELL\Videos\cashier_system\www\app\views\employees\index.php on line 26
+[01-May-2026 05:28:00 Africa/Cairo] PHP Warning:  number_format() expects parameter 1 to be float, string given in C:\Users\DELL\Videos\cashier_system\www\app\views\employees\index.php on line 26
+[01-May-2026 05:35:41 Africa/Cairo] PHP Warning:  number_format() expects parameter 1 to be float, string given in C:\Users\DELL\Videos\cashier_system\www\app\views\employees\index.php on line 26
+[01-May-2026 05:35:42 Africa/Cairo] PHP Warning:  number_format() expects parameter 1 to be float, string given in C:\Users\DELL\Videos\cashier_system\www\app\views\employees\index.php on line 26
+[01-May-2026 05:35:49 Africa/Cairo] PHP Warning:  number_format() expects parameter 1 to be float, string given in C:\Users\DELL\Videos\cashier_system\www\app\views\employees\index.php on line 26
+[06-Sep-2026 03:27:06 Asia/Riyadh] PHP Notice:  Constant BASE_PATH already defined in C:\Users\DELL\Videos\cashier_system\www\index.php on line 24
+[06-Sep-2026 03:27:06 Asia/Riyadh] PHP Notice:  Constant APP_PATH already defined in C:\Users\DELL\Videos\cashier_system\www\index.php on line 25
+[06-Sep-2026 03:27:06 Asia/Riyadh] PHP Notice:  Constant BASE_PATH already defined in C:\Users\DELL\Videos\cashier_system\www\index.php on line 24
+[06-Sep-2026 03:27:06 Asia/Riyadh] PHP Notice:  Constant APP_PATH already defined in C:\Users\DELL\Videos\cashier_system\www\index.php on line 25
+[06-Sep-2026 03:27:06 Asia/Riyadh] PHP Notice:  Constant BASE_PATH already defined in C:\Users\DELL\Videos\cashier_system\www\index.php on line 24
+[06-Sep-2026 03:27:06 Asia/Riyadh] PHP Notice:  Constant APP_PATH already defined in C:\Users\DELL\Videos\cashier_system\www\index.php on line 25
+[06-Sep-2026 03:27:06 Asia/Riyadh] PHP Notice:  Constant BASE_PATH already defined in C:\Users\DELL\Videos\cashier_system\www\index.php on line 24
+[06-Sep-2026 03:27:06 Asia/Riyadh] PHP Notice:  Constant APP_PATH already defined in C:\Users\DELL\Videos\cashier_system\www\index.php on line 25
+[06-Sep-2026 03:29:59 Asia/Riyadh] PHP Notice:  Constant BASE_PATH already defined in C:\Users\DELL\Videos\cashier_system\www\index.php on line 24
+[06-Sep-2026 03:29:59 Asia/Riyadh] PHP Notice:  Constant APP_PATH already defined in C:\Users\DELL\Videos\cashier_system\www\index.php on line 25
+[06-Sep-2026 03:29:59 Asia/Riyadh] PHP Notice:  Constant BASE_PATH already defined in C:\Users\DELL\Videos\cashier_system\www\index.php on line 24
+[06-Sep-2026 03:29:59 Asia/Riyadh] PHP Notice:  Constant APP_PATH already defined in C:\Users\DELL\Videos\cashier_system\www\index.php on line 25
+[06-Sep-2026 03:29:59 Asia/Riyadh] PHP Notice:  Constant BASE_PATH already defined in C:\Users\DELL\Videos\cashier_system\www\index.php on line 24
+[06-Sep-2026 03:29:59 Asia/Riyadh] PHP Notice:  Constant APP_PATH already defined in C:\Users\DELL\Videos\cashier_system\www\index.php on line 25
+[06-Sep-2026 03:29:59 Asia/Riyadh] PHP Notice:  Constant BASE_PATH already defined in C:\Users\DELL\Videos\cashier_system\www\index.php on line 24
+[06-Sep-2026 03:29:59 Asia/Riyadh] PHP Notice:  Constant APP_PATH already defined in C:\Users\DELL\Videos\cashier_system\www\index.php on line 25
+[06-Sep-2026 04:13:12 Asia/Riyadh] PHP Notice:  Constant BASE_PATH already defined in C:\Users\DELL\Videos\cashier_system\www\index.php on line 24
+[06-Sep-2026 04:13:12 Asia/Riyadh] PHP Notice:  Constant APP_PATH already defined in C:\Users\DELL\Videos\cashier_system\www\index.php on line 25
+[06-Sep-2026 04:13:12 Asia/Riyadh] PHP Notice:  Constant BASE_PATH already defined in C:\Users\DELL\Videos\cashier_system\www\index.php on line 24
+[06-Sep-2026 04:13:12 Asia/Riyadh] PHP Notice:  Constant APP_PATH already defined in C:\Users\DELL\Videos\cashier_system\www\index.php on line 25
+[06-Sep-2026 04:13:12 Asia/Riyadh] PHP Notice:  Constant BASE_PATH already defined in C:\Users\DELL\Videos\cashier_system\www\index.php on line 24
+[06-Sep-2026 04:13:12 Asia/Riyadh] PHP Notice:  Constant APP_PATH already defined in C:\Users\DELL\Videos\cashier_system\www\index.php on line 25
+[06-Sep-2026 04:13:12 Asia/Riyadh] PHP Notice:  Constant BASE_PATH already defined in C:\Users\DELL\Videos\cashier_system\www\index.php on line 24
+[06-Sep-2026 04:13:12 Asia/Riyadh] PHP Notice:  Constant APP_PATH already defined in C:\Users\DELL\Videos\cashier_system\www\index.php on line 25
+[06-Sep-2026 04:13:47 Asia/Riyadh] PHP Notice:  Constant BASE_PATH already defined in C:\Users\DELL\Videos\cashier_system\www\index.php on line 24
+[06-Sep-2026 04:13:47 Asia/Riyadh] PHP Notice:  Constant APP_PATH already defined in C:\Users\DELL\Videos\cashier_system\www\index.php on line 25
+[06-Sep-2026 04:13:47 Asia/Riyadh] PHP Notice:  Constant BASE_PATH already defined in C:\Users\DELL\Videos\cashier_system\www\index.php on line 24
+[06-Sep-2026 04:13:47 Asia/Riyadh] PHP Notice:  Constant APP_PATH already defined in C:\Users\DELL\Videos\cashier_system\www\index.php on line 25
+[06-Sep-2026 04:13:47 Asia/Riyadh] PHP Notice:  Constant BASE_PATH already defined in C:\Users\DELL\Videos\cashier_system\www\index.php on line 24
+[06-Sep-2026 04:13:47 Asia/Riyadh] PHP Notice:  Constant APP_PATH already defined in C:\Users\DELL\Videos\cashier_system\www\index.php on line 25
+[06-Sep-2026 04:13:47 Asia/Riyadh] PHP Notice:  Constant BASE_PATH already defined in C:\Users\DELL\Videos\cashier_system\www\index.php on line 24
+[06-Sep-2026 04:13:47 Asia/Riyadh] PHP Notice:  Constant APP_PATH already defined in C:\Users\DELL\Videos\cashier_system\www\index.php on line 25
+[06-Sep-2026 04:13:47 Asia/Riyadh] PHP Notice:  Constant BASE_PATH already defined in C:\Users\DELL\Videos\cashier_system\www\index.php on line 24
+[06-Sep-2026 04:13:47 Asia/Riyadh] PHP Notice:  Constant APP_PATH already defined in C:\Users\DELL\Videos\cashier_system\www\index.php on line 25
+[06-Sep-2026 04:13:47 Asia/Riyadh] PHP Notice:  Constant BASE_PATH already defined in C:\Users\DELL\Videos\cashier_system\www\index.php on line 24
+[06-Sep-2026 04:13:47 Asia/Riyadh] PHP Notice:  Constant APP_PATH already defined in C:\Users\DELL\Videos\cashier_system\www\index.php on line 25
+[06-Sep-2026 04:13:47 Asia/Riyadh] PHP Notice:  Constant BASE_PATH already defined in C:\Users\DELL\Videos\cashier_system\www\index.php on line 24
+[06-Sep-2026 04:13:47 Asia/Riyadh] PHP Notice:  Constant APP_PATH already defined in C:\Users\DELL\Videos\cashier_system\www\index.php on line 25
+[06-Sep-2026 04:13:47 Asia/Riyadh] PHP Notice:  Constant BASE_PATH already defined in C:\Users\DELL\Videos\cashier_system\www\index.php on line 24
+[06-Sep-2026 04:13:47 Asia/Riyadh] PHP Notice:  Constant APP_PATH already defined in C:\Users\DELL\Videos\cashier_system\www\index.php on line 25
+[06-Sep-2026 04:13:47 Asia/Riyadh] PHP Notice:  Constant BASE_PATH already defined in C:\Users\DELL\Videos\cashier_system\www\index.php on line 24
+[06-Sep-2026 04:13:47 Asia/Riyadh] PHP Notice:  Constant APP_PATH already defined in C:\Users\DELL\Videos\cashier_system\www\index.php on line 25
+[06-Sep-2026 17:26:58 Asia/Riyadh] PHP Warning:  Constant BASE_PATH already defined in C:\Users\DELL\Videos\cashier_system\www\index.php on line 24
+[06-Sep-2026 17:26:58 Asia/Riyadh] PHP Warning:  Constant APP_PATH already defined in C:\Users\DELL\Videos\cashier_system\www\index.php on line 25
+[06-Sep-2026 17:26:58 Asia/Riyadh] PHP Warning:  Constant BASE_PATH already defined in C:\Users\DELL\Videos\cashier_system\www\index.php on line 24
+[06-Sep-2026 17:26:58 Asia/Riyadh] PHP Warning:  Constant APP_PATH already defined in C:\Users\DELL\Videos\cashier_system\www\index.php on line 25
+[06-Sep-2026 17:26:58 Asia/Riyadh] PHP Warning:  Constant BASE_PATH already defined in C:\Users\DELL\Videos\cashier_system\www\index.php on line 24
+[06-Sep-2026 17:26:58 Asia/Riyadh] PHP Warning:  Constant APP_PATH already defined in C:\Users\DELL\Videos\cashier_system\www\index.php on line 25
+[06-Sep-2026 17:26:58 Asia/Riyadh] PHP Warning:  Constant BASE_PATH already defined in C:\Users\DELL\Videos\cashier_system\www\index.php on line 24
+[06-Sep-2026 17:26:58 Asia/Riyadh] PHP Warning:  Constant APP_PATH already defined in C:\Users\DELL\Videos\cashier_system\www\index.php on line 25
+[06-Sep-2026 17:26:58 Asia/Riyadh] PHP Warning:  Constant BASE_PATH already defined in C:\Users\DELL\Videos\cashier_system\www\index.php on line 24
+[06-Sep-2026 17:26:58 Asia/Riyadh] PHP Warning:  Constant APP_PATH already defined in C:\Users\DELL\Videos\cashier_system\www\index.php on line 25
+[06-Sep-2026 17:26:58 Asia/Riyadh] PHP Warning:  Constant BASE_PATH already defined in C:\Users\DELL\Videos\cashier_system\www\index.php on line 24
+[06-Sep-2026 17:26:58 Asia/Riyadh] PHP Warning:  Constant APP_PATH already defined in C:\Users\DELL\Videos\cashier_system\www\index.php on line 25
+[06-Sep-2026 17:26:58 Asia/Riyadh] PHP Deprecated:  Implicit conversion from float 114793.5 to int loses precision in C:\Users\DELL\Videos\cashier_system\www\app\views\inventory\index.php on line 120
+[06-Sep-2026 17:26:58 Asia/Riyadh] PHP Deprecated:  Implicit conversion from float 29.5 to int loses precision in C:\Users\DELL\Videos\cashier_system\www\app\views\inventory\index.php on line 120
+[06-Sep-2026 17:26:58 Asia/Riyadh] PHP Deprecated:  Implicit conversion from float 19.8 to int loses precision in C:\Users\DELL\Videos\cashier_system\www\app\views\inventory\index.php on line 120
+[06-Sep-2026 17:26:58 Asia/Riyadh] PHP Deprecated:  Implicit conversion from float 256.84600000000006 to int loses precision in C:\Users\DELL\Videos\cashier_system\www\app\views\inventory\index.php on line 120
+[06-Sep-2026 17:26:58 Asia/Riyadh] PHP Deprecated:  Implicit conversion from float 507.03999999999996 to int loses precision in C:\Users\DELL\Videos\cashier_system\www\app\views\inventory\index.php on line 120
+[06-Sep-2026 17:26:58 Asia/Riyadh] PHP Deprecated:  Implicit conversion from float 1490.5 to int loses precision in C:\Users\DELL\Videos\cashier_system\www\app\views\inventory\index.php on line 120
+[06-Sep-2026 17:26:58 Asia/Riyadh] PHP Deprecated:  Implicit conversion from float 86.5 to int loses precision in C:\Users\DELL\Videos\cashier_system\www\app\views\inventory\index.php on line 120
+[06-Sep-2026 17:26:58 Asia/Riyadh] PHP Deprecated:  Implicit conversion from float 159.7 to int loses precision in C:\Users\DELL\Videos\cashier_system\www\app\views\inventory\index.php on line 120
+[06-Sep-2026 17:26:58 Asia/Riyadh] PHP Deprecated:  Implicit conversion from float 2.5 to int loses precision in C:\Users\DELL\Videos\cashier_system\www\app\views\inventory\index.php on line 120
+[06-Sep-2026 17:26:58 Asia/Riyadh] PHP Deprecated:  Implicit conversion from float 68.7 to int loses precision in C:\Users\DELL\Videos\cashier_system\www\app\views\inventory\index.php on line 120
+[06-Sep-2026 17:26:58 Asia/Riyadh] PHP Deprecated:  Implicit conversion from float 72.5 to int loses precision in C:\Users\DELL\Videos\cashier_system\www\app\views\inventory\index.php on line 120
+[06-Sep-2026 17:26:58 Asia/Riyadh] PHP Deprecated:  Implicit conversion from float 347.1 to int loses precision in C:\Users\DELL\Videos\cashier_system\www\app\views\inventory\index.php on line 120
+[06-Sep-2026 17:26:59 Asia/Riyadh] PHP Deprecated:  Implicit conversion from float 96.5 to int loses precision in C:\Users\DELL\Videos\cashier_system\www\app\views\inventory\index.php on line 120
+[06-Sep-2026 17:26:59 Asia/Riyadh] PHP Deprecated:  Implicit conversion from float 332.5 to int loses precision in C:\Users\DELL\Videos\cashier_system\www\app\views\inventory\index.php on line 120
+[06-Sep-2026 17:26:59 Asia/Riyadh] PHP Deprecated:  Implicit conversion from float 580.5 to int loses precision in C:\Users\DELL\Videos\cashier_system\www\app\views\inventory\index.php on line 120
+[06-Sep-2026 17:26:59 Asia/Riyadh] PHP Deprecated:  Implicit conversion from float 291.5 to int loses precision in C:\Users\DELL\Videos\cashier_system\www\app\views\inventory\index.php on line 120
+[06-Sep-2026 17:26:59 Asia/Riyadh] PHP Warning:  Constant BASE_PATH already defined in C:\Users\DELL\Videos\cashier_system\www\index.php on line 24
+[06-Sep-2026 17:26:59 Asia/Riyadh] PHP Warning:  Constant APP_PATH already defined in C:\Users\DELL\Videos\cashier_system\www\index.php on line 25
+[06-Sep-2026 17:26:59 Asia/Riyadh] PHP Warning:  Constant BASE_PATH already defined in C:\Users\DELL\Videos\cashier_system\www\index.php on line 24
+[06-Sep-2026 17:26:59 Asia/Riyadh] PHP Warning:  Constant APP_PATH already defined in C:\Users\DELL\Videos\cashier_system\www\index.php on line 25
+[06-Sep-2026 17:26:59 Asia/Riyadh] PHP Warning:  Constant BASE_PATH already defined in C:\Users\DELL\Videos\cashier_system\www\index.php on line 24
+[06-Sep-2026 17:26:59 Asia/Riyadh] PHP Warning:  Constant APP_PATH already defined in C:\Users\DELL\Videos\cashier_system\www\index.php on line 25
+[06-Sep-2026 17:26:59 Asia/Riyadh] PHP Warning:  Constant BASE_PATH already defined in C:\Users\DELL\Videos\cashier_system\www\index.php on line 24
+[06-Sep-2026 17:26:59 Asia/Riyadh] PHP Warning:  Constant APP_PATH already defined in C:\Users\DELL\Videos\cashier_system\www\index.php on line 25
+[06-Sep-2026 17:26:59 Asia/Riyadh] PHP Warning:  Constant BASE_PATH already defined in C:\Users\DELL\Videos\cashier_system\www\index.php on line 24
+[06-Sep-2026 17:26:59 Asia/Riyadh] PHP Warning:  Constant APP_PATH already defined in C:\Users\DELL\Videos\cashier_system\www\index.php on line 25
+[06-Sep-2026 17:27:36 Asia/Riyadh] PHP Warning:  Constant BASE_PATH already defined in C:\Users\DELL\Videos\cashier_system\www\index.php on line 24
+[06-Sep-2026 17:27:36 Asia/Riyadh] PHP Warning:  Constant APP_PATH already defined in C:\Users\DELL\Videos\cashier_system\www\index.php on line 25
+[06-Sep-2026 17:27:36 Asia/Riyadh] PHP Warning:  Constant BASE_PATH already defined in C:\Users\DELL\Videos\cashier_system\www\index.php on line 24
+[06-Sep-2026 17:27:36 Asia/Riyadh] PHP Warning:  Constant APP_PATH already defined in C:\Users\DELL\Videos\cashier_system\www\index.php on line 25
+[06-Sep-2026 17:27:36 Asia/Riyadh] PHP Warning:  Constant BASE_PATH already defined in C:\Users\DELL\Videos\cashier_system\www\index.php on line 24
+[06-Sep-2026 17:27:36 Asia/Riyadh] PHP Warning:  Constant APP_PATH already defined in C:\Users\DELL\Videos\cashier_system\www\index.php on line 25
+[06-Sep-2026 17:27:36 Asia/Riyadh] PHP Warning:  Constant BASE_PATH already defined in C:\Users\DELL\Videos\cashier_system\www\index.php on line 24
+[06-Sep-2026 17:27:36 Asia/Riyadh] PHP Warning:  Constant APP_PATH already defined in C:\Users\DELL\Videos\cashier_system\www\index.php on line 25
+[06-Sep-2026 17:27:36 Asia/Riyadh] PHP Warning:  Constant BASE_PATH already defined in C:\Users\DELL\Videos\cashier_system\www\index.php on line 24
+[06-Sep-2026 17:27:36 Asia/Riyadh] PHP Warning:  Constant APP_PATH already defined in C:\Users\DELL\Videos\cashier_system\www\index.php on line 25
+[06-Sep-2026 17:27:36 Asia/Riyadh] PHP Warning:  Constant BASE_PATH already defined in C:\Users\DELL\Videos\cashier_system\www\index.php on line 24
+[06-Sep-2026 17:27:36 Asia/Riyadh] PHP Warning:  Constant APP_PATH already defined in C:\Users\DELL\Videos\cashier_system\www\index.php on line 25
+[06-Sep-2026 17:27:36 Asia/Riyadh] PHP Deprecated:  Implicit conversion from float 114793.5 to int loses precision in C:\Users\DELL\Videos\cashier_system\www\app\views\inventory\index.php on line 120
+[06-Sep-2026 17:27:36 Asia/Riyadh] PHP Deprecated:  Implicit conversion from float 29.5 to int loses precision in C:\Users\DELL\Videos\cashier_system\www\app\views\inventory\index.php on line 120
+[06-Sep-2026 17:27:36 Asia/Riyadh] PHP Deprecated:  Implicit conversion from float 19.8 to int loses precision in C:\Users\DELL\Videos\cashier_system\www\app\views\inventory\index.php on line 120
+[06-Sep-2026 17:27:36 Asia/Riyadh] PHP Deprecated:  Implicit conversion from float 256.84600000000006 to int loses precision in C:\Users\DELL\Videos\cashier_system\www\app\views\inventory\index.php on line 120
+[06-Sep-2026 17:27:36 Asia/Riyadh] PHP Deprecated:  Implicit conversion from float 507.03999999999996 to int loses precision in C:\Users\DELL\Videos\cashier_system\www\app\views\inventory\index.php on line 120
+[06-Sep-2026 17:27:36 Asia/Riyadh] PHP Deprecated:  Implicit conversion from float 1490.5 to int loses precision in C:\Users\DELL\Videos\cashier_system\www\app\views\inventory\index.php on line 120
+[06-Sep-2026 17:27:36 Asia/Riyadh] PHP Deprecated:  Implicit conversion from float 86.5 to int loses precision in C:\Users\DELL\Videos\cashier_system\www\app\views\inventory\index.php on line 120
+[06-Sep-2026 17:27:36 Asia/Riyadh] PHP Deprecated:  Implicit conversion from float 159.7 to int loses precision in C:\Users\DELL\Videos\cashier_system\www\app\views\inventory\index.php on line 120
+[06-Sep-2026 17:27:36 Asia/Riyadh] PHP Deprecated:  Implicit conversion from float 2.5 to int loses precision in C:\Users\DELL\Videos\cashier_system\www\app\views\inventory\index.php on line 120
+[06-Sep-2026 17:27:36 Asia/Riyadh] PHP Deprecated:  Implicit conversion from float 68.7 to int loses precision in C:\Users\DELL\Videos\cashier_system\www\app\views\inventory\index.php on line 120
+[06-Sep-2026 17:27:36 Asia/Riyadh] PHP Deprecated:  Implicit conversion from float 72.5 to int loses precision in C:\Users\DELL\Videos\cashier_system\www\app\views\inventory\index.php on line 120
+[06-Sep-2026 17:27:36 Asia/Riyadh] PHP Deprecated:  Implicit conversion from float 347.1 to int loses precision in C:\Users\DELL\Videos\cashier_system\www\app\views\inventory\index.php on line 120
+[06-Sep-2026 17:27:36 Asia/Riyadh] PHP Deprecated:  Implicit conversion from float 96.5 to int loses precision in C:\Users\DELL\Videos\cashier_system\www\app\views\inventory\index.php on line 120
+[06-Sep-2026 17:27:36 Asia/Riyadh] PHP Deprecated:  Implicit conversion from float 332.5 to int loses precision in C:\Users\DELL\Videos\cashier_system\www\app\views\inventory\index.php on line 120
+[06-Sep-2026 17:27:36 Asia/Riyadh] PHP Deprecated:  Implicit conversion from float 580.5 to int loses precision in C:\Users\DELL\Videos\cashier_system\www\app\views\inventory\index.php on line 120
+[06-Sep-2026 17:27:36 Asia/Riyadh] PHP Deprecated:  Implicit conversion from float 291.5 to int loses precision in C:\Users\DELL\Videos\cashier_system\www\app\views\inventory\index.php on line 120
+[06-Sep-2026 17:27:36 Asia/Riyadh] PHP Warning:  Constant BASE_PATH already defined in C:\Users\DELL\Videos\cashier_system\www\index.php on line 24
+[06-Sep-2026 17:27:36 Asia/Riyadh] PHP Warning:  Constant APP_PATH already defined in C:\Users\DELL\Videos\cashier_system\www\index.php on line 25
+[06-Sep-2026 17:27:36 Asia/Riyadh] PHP Warning:  Constant BASE_PATH already defined in C:\Users\DELL\Videos\cashier_system\www\index.php on line 24
+[06-Sep-2026 17:27:36 Asia/Riyadh] PHP Warning:  Constant APP_PATH already defined in C:\Users\DELL\Videos\cashier_system\www\index.php on line 25
+[06-Sep-2026 17:27:36 Asia/Riyadh] PHP Warning:  Constant BASE_PATH already defined in C:\Users\DELL\Videos\cashier_system\www\index.php on line 24
+[06-Sep-2026 17:27:36 Asia/Riyadh] PHP Warning:  Constant APP_PATH already defined in C:\Users\DELL\Videos\cashier_system\www\index.php on line 25
+[06-Sep-2026 17:27:36 Asia/Riyadh] PHP Warning:  Constant BASE_PATH already defined in C:\Users\DELL\Videos\cashier_system\www\index.php on line 24
+[06-Sep-2026 17:27:36 Asia/Riyadh] PHP Warning:  Constant APP_PATH already defined in C:\Users\DELL\Videos\cashier_system\www\index.php on line 25
+[06-Sep-2026 17:27:36 Asia/Riyadh] PHP Warning:  Constant BASE_PATH already defined in C:\Users\DELL\Videos\cashier_system\www\index.php on line 24
+[06-Sep-2026 17:27:36 Asia/Riyadh] PHP Warning:  Constant APP_PATH already defined in C:\Users\DELL\Videos\cashier_system\www\index.php on line 25

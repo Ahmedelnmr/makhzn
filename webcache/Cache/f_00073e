@@ -1,0 +1,1053 @@
+/* ==========================================================================
+   CLINICAL HOSPITAL ERP — WHITE & MEDICAL BLUE ARCHITECTURE
+   Inspired by: Modern Hospital Information Systems (HIS), Clinical Portals,
+   and Clean Healthcare SaaS (Epic, Veeva, Stripe Health).
+   Dominant Tone: Crisp Luminous White (80%+) with Precision Medical Blue.
+   ========================================================================== */
+
+/* ---- Theme Variables & Design Tokens ---- */
+:root {
+    /* Base Canvas & Dominant Whites */
+    --erp-canvas: #f8fafc;
+    --erp-canvas-radial: radial-gradient(circle at 15% 0%, rgba(37, 99, 235, 0.035) 0%, transparent 45%),
+                         radial-gradient(circle at 85% 100%, rgba(2, 132, 199, 0.03) 0%, transparent 40%);
+    --erp-surface: #ffffff;
+    --erp-surface-card: #ffffff;
+    --erp-surface-card-hover: #ffffff;
+    --erp-surface-elevated: #f0f7ff;   /* soft medical ice-blue */
+    --erp-surface-glass: rgba(240, 247, 255, 0.7);
+    
+    /* Borders & Outlines - Soft Clinical Crisp */
+    --erp-border: #e2e8f0;
+    --erp-border-hover: #93c5fd;
+    --erp-border-subtle: #f1f5f9;
+    --erp-border-accent: #bfdbfe;
+    
+    /* Typography Colors - High Legibility Deep Slate */
+    --erp-text-main: #0f172a;
+    --erp-text-muted: #475569;
+    --erp-text-subtle: #64748b;
+    
+    /* Healthcare Medical Blue Palette */
+    --erp-blue-primary: #2563eb;
+    --erp-blue-dark: #1d4ed8;
+    --erp-blue-light: #eff6ff;
+    --erp-blue-mid: #dbeafe;
+    --erp-blue-glow: rgba(37, 99, 235, 0.18);
+    --erp-blue-gradient: linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%);
+    
+    /* Secondary Clinical Accents */
+    --erp-cyan: #0284c7;
+    --erp-cyan-light: #f0f9ff;
+    --erp-cyan-gradient: linear-gradient(135deg, #0284c7 0%, #0369a1 100%);
+    
+    --erp-emerald: #16a34a;
+    --erp-emerald-light: #f0fdf4;
+    --erp-emerald-gradient: linear-gradient(135deg, #16a34a 0%, #15803d 100%);
+    
+    --erp-amber: #d97706;
+    --erp-amber-light: #fffbeb;
+    --erp-amber-gradient: linear-gradient(135deg, #f59e0b 0%, #d97706 100%);
+    
+    --erp-rose: #dc2626;
+    --erp-rose-light: #fef2f2;
+    --erp-rose-gradient: linear-gradient(135deg, #ef4444 0%, #dc2626 100%);
+    
+    --erp-indigo: #4f46e5;
+    --erp-indigo-light: #eef2ff;
+
+    /* Depth & Shadows - Subtle Hospital Grade */
+    --erp-shadow-sm: 0 1px 3px rgba(15, 23, 42, 0.04), 0 1px 2px rgba(15, 23, 42, 0.02);
+    --erp-shadow-md: 0 4px 16px rgba(37, 99, 235, 0.06), 0 2px 6px rgba(15, 23, 42, 0.03);
+    --erp-shadow-lg: 0 12px 30px rgba(37, 99, 235, 0.09), 0 4px 12px rgba(15, 23, 42, 0.04);
+    --erp-shadow-blue: 0 8px 20px -4px rgba(37, 99, 235, 0.3);
+
+    /* Dimensions & Constants */
+    --erp-sidebar-width: 270px;
+    --erp-topbar-height: 72px;
+    --erp-radius-sm: 8px;
+    --erp-radius-md: 14px;
+    --erp-radius-lg: 18px;
+    --erp-font-main: 'Segoe UI', 'Cairo', -apple-system, BlinkMacSystemFont, Tahoma, sans-serif;
+    --erp-transition: all 0.22s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* Base Reset & Typography */
+*, *::before, *::after {
+    box-sizing: border-box;
+}
+
+body.erp-modern-body {
+    background-color: var(--erp-canvas) !important;
+    background-image: var(--erp-canvas-radial) !important;
+    color: var(--erp-text-main) !important;
+    font-family: var(--erp-font-main) !important;
+    margin: 0;
+    padding: 0;
+    height: 100vh;
+    overflow: hidden;
+    direction: rtl;
+    -webkit-font-smoothing: antialiased;
+}
+
+/* ==========================================================================
+   GLOBAL INLINE SVG ICON STANDARDS
+   ========================================================================== */
+.erp-icon, svg.erp-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    vertical-align: middle;
+    flex-shrink: 0;
+    width: 18px;
+    height: 18px;
+}
+
+/* Status Pulsating Beacon */
+.erp-status-beacon {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: #22c55e;
+    animation: beacon-pulse 2.4s ease-in-out infinite;
+    flex-shrink: 0;
+    display: inline-block;
+}
+
+@keyframes beacon-pulse {
+    0%, 100% { opacity: 1; box-shadow: 0 0 0 0 rgba(34, 197, 94, 0.4); }
+    50% { opacity: 0.85; box-shadow: 0 0 0 5px rgba(34, 197, 94, 0); }
+}
+
+/* Layout Core */
+.erp-app-shell {
+    display: flex;
+    height: 100vh;
+    width: 100vw;
+    overflow: hidden;
+}
+
+/* ==========================================================================
+   PURE WHITE CLINICAL SIDEBAR
+   ========================================================================== */
+.erp-sidebar {
+    width: var(--erp-sidebar-width);
+    height: 100vh;
+    background: #ffffff;
+    border-left: 1px solid var(--erp-border);
+    display: flex;
+    flex-direction: column;
+    z-index: 50;
+    transition: var(--erp-transition);
+    position: relative;
+    user-select: none;
+    box-shadow: 2px 0 12px rgba(15, 23, 42, 0.03);
+}
+
+.erp-sidebar-header {
+    padding: 22px 20px 18px 20px;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    border-bottom: 1px solid var(--erp-border-subtle);
+    background: #ffffff;
+}
+
+.erp-brand-badge {
+    width: 44px;
+    height: 44px;
+    border-radius: 12px;
+    background: var(--erp-blue-gradient);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 22px;
+    box-shadow: var(--erp-shadow-blue);
+    color: #ffffff;
+    flex-shrink: 0;
+}
+
+.erp-brand-meta h2 {
+    margin: 0;
+    font-size: 17px;
+    font-weight: 800;
+    letter-spacing: -0.3px;
+    color: #0f172a;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.erp-brand-meta span {
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--erp-blue-primary);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.erp-nav-scroll {
+    flex: 1;
+    overflow-y: auto;
+    padding: 16px 14px;
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+    background: #ffffff;
+}
+
+.erp-nav-scroll::-webkit-scrollbar {
+    width: 4px;
+}
+.erp-nav-scroll::-webkit-scrollbar-thumb {
+    background: #cbd5e1;
+    border-radius: 4px;
+}
+
+.erp-nav-group-label {
+    font-size: 11px;
+    font-weight: 800;
+    text-transform: uppercase;
+    color: #64748b;
+    padding: 14px 12px 6px 12px;
+    letter-spacing: 0.6px;
+}
+
+.erp-nav-link {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 10px 14px;
+    border-radius: var(--erp-radius-sm);
+    color: #334155;
+    text-decoration: none;
+    font-size: 13.5px;
+    font-weight: 600;
+    transition: var(--erp-transition);
+    position: relative;
+    border: 1px solid transparent;
+}
+
+.erp-nav-link-content {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.erp-nav-icon {
+    width: 22px;
+    height: 22px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    color: #64748b;
+    transition: transform 0.2s ease;
+}
+
+.erp-nav-icon svg {
+    width: 18px;
+    height: 18px;
+    stroke-width: 2;
+    flex-shrink: 0;
+}
+
+.erp-nav-link.active .erp-nav-icon {
+    color: var(--erp-blue-primary);
+}
+
+.erp-nav-link:hover .erp-nav-icon {
+    color: var(--erp-blue-primary);
+}
+
+.erp-nav-link:hover {
+    color: var(--erp-blue-primary);
+    background: var(--erp-blue-light);
+    border-color: #dbeafe;
+    transform: translateX(-3px);
+}
+
+.erp-nav-link:hover .erp-nav-icon {
+    transform: scale(1.15);
+}
+
+/* Active State: Medical Cobalt Blue on Soft Blue Tile */
+.erp-nav-link.active {
+    color: var(--erp-blue-primary) !important;
+    background: #eff6ff !important;
+    border-color: #bfdbfe !important;
+    font-weight: 800;
+    box-shadow: 0 2px 8px rgba(37, 99, 235, 0.08);
+}
+
+.erp-nav-link.active::before {
+    content: '';
+    position: absolute;
+    right: 0;
+    top: 6px;
+    bottom: 6px;
+    width: 4px;
+    border-radius: 4px 0 0 4px;
+    background: var(--erp-blue-primary);
+}
+
+.erp-badge-pill {
+    padding: 2px 8px;
+    border-radius: 20px;
+    font-size: 11px;
+    font-weight: 800;
+    background: #fee2e2;
+    color: #dc2626;
+    border: 1px solid #fecaca;
+}
+
+.erp-sidebar-footer {
+    padding: 16px;
+    border-top: 1px solid var(--erp-border-subtle);
+    background: #ffffff;
+}
+
+.erp-operator-card {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 12px;
+    border-radius: var(--erp-radius-sm);
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+}
+
+.erp-status-beacon {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: #16a34a;
+    box-shadow: 0 0 8px rgba(22, 163, 74, 0.5);
+    position: relative;
+    flex-shrink: 0;
+}
+
+.erp-status-beacon::after {
+    content: '';
+    position: absolute;
+    top: -2px; left: -2px; right: -2px; bottom: -2px;
+    border-radius: 50%;
+    border: 2px solid #16a34a;
+    animation: beaconPulse 2s infinite ease-out;
+}
+
+@keyframes beaconPulse {
+    0% { transform: scale(1); opacity: 0.8; }
+    100% { transform: scale(2.2); opacity: 0; }
+}
+
+/* ==========================================================================
+   PURE WHITE CLINICAL TOPBAR
+   ========================================================================== */
+.erp-main-wrapper {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    height: 100vh;
+    overflow: hidden;
+    position: relative;
+    background: var(--erp-canvas);
+}
+
+.erp-topbar {
+    height: var(--erp-topbar-height);
+    background: #ffffff;
+    border-bottom: 1px solid var(--erp-border);
+    padding: 0 28px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    z-index: 40;
+    gap: 20px;
+    box-shadow: 0 1px 6px rgba(15, 23, 42, 0.02);
+}
+
+.erp-command-search {
+    position: relative;
+    width: 380px;
+}
+
+.erp-command-input {
+    width: 100%;
+    height: 42px;
+    background: #f8fafc;
+    border: 1px solid #cbd5e1;
+    border-radius: 10px;
+    padding: 0 42px 0 70px;
+    color: #0f172a;
+    font-size: 13.5px;
+    font-family: var(--erp-font-main);
+    outline: none;
+    transition: var(--erp-transition);
+}
+
+.erp-command-input:focus {
+    border-color: var(--erp-blue-primary);
+    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
+    background: #ffffff;
+}
+
+.erp-search-icon {
+    position: absolute;
+    right: 14px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: #64748b;
+    font-size: 16px;
+    pointer-events: none;
+}
+
+.erp-kbd-tag {
+    position: absolute;
+    left: 10px;
+    top: 50%;
+    transform: translateY(-50%);
+    background: #ffffff;
+    border: 1px solid #cbd5e1;
+    border-radius: 6px;
+    padding: 2px 7px;
+    font-size: 10px;
+    font-weight: 700;
+    color: #64748b;
+}
+
+.erp-topbar-actions {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+}
+
+.erp-pill-ticker {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 7px 14px;
+    border-radius: 30px;
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    font-size: 12.5px;
+    font-weight: 600;
+}
+
+.erp-pill-ticker .pill-label {
+    color: #64748b;
+}
+
+.erp-pill-ticker .pill-value {
+    color: var(--erp-blue-primary);
+    font-weight: 800;
+    direction: ltr;
+}
+
+.erp-primary-action-btn {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    background: var(--erp-blue-gradient);
+    color: #ffffff !important;
+    border: none;
+    border-radius: 10px;
+    padding: 10px 18px;
+    font-size: 13.5px;
+    font-weight: 700;
+    cursor: pointer;
+    text-decoration: none;
+    box-shadow: var(--erp-shadow-blue);
+    transition: var(--erp-transition);
+}
+
+.erp-primary-action-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 24px -4px rgba(37, 99, 235, 0.4);
+    background: linear-gradient(135deg, #1d4ed8 0%, #1e40af 100%);
+}
+
+/* ==========================================================================
+   MAIN CONTENT VIEWPORT & BENTO CONTAINER
+   ========================================================================== */
+.erp-content-viewport {
+    flex: 1;
+    overflow-y: auto;
+    padding: 28px;
+    background: var(--erp-canvas);
+}
+
+.erp-content-viewport::-webkit-scrollbar {
+    width: 6px;
+}
+.erp-content-viewport::-webkit-scrollbar-thumb {
+    background: #cbd5e1;
+    border-radius: 4px;
+}
+
+/* ==========================================================================
+   BENTO GRID ARCHITECTURE (CRISP WHITE CARDS)
+   ========================================================================== */
+.erp-bento-grid {
+    display: grid;
+    grid-template-columns: repeat(12, 1fr);
+    gap: 20px;
+    max-width: 1540px;
+    margin: 0 auto;
+}
+
+.erp-bento-card {
+    background: #ffffff;
+    border: 1px solid var(--erp-border);
+    border-radius: var(--erp-radius-lg);
+    padding: 24px;
+    position: relative;
+    overflow: hidden;
+    box-shadow: var(--erp-shadow-sm);
+    transition: var(--erp-transition);
+}
+
+.erp-bento-card:hover {
+    border-color: #bfdbfe;
+    box-shadow: var(--erp-shadow-md);
+}
+
+/* Bento Column Spans */
+.col-span-12 { grid-column: span 12; }
+.col-span-8  { grid-column: span 8; }
+.col-span-7  { grid-column: span 7; }
+.col-span-6  { grid-column: span 6; }
+.col-span-5  { grid-column: span 5; }
+.col-span-4  { grid-column: span 4; }
+.col-span-3  { grid-column: span 3; }
+
+/* Bento Hero Panel - Hospital Clinical White & Blue Gradient Tint */
+.erp-hero-panel {
+    background: linear-gradient(135deg, #ffffff 0%, #f0f7ff 100%);
+    border: 1px solid #bfdbfe;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    box-shadow: 0 6px 20px rgba(37, 99, 235, 0.05);
+}
+
+.erp-hero-panel::after {
+    content: '';
+    position: absolute;
+    top: -40%;
+    left: -15%;
+    width: 350px;
+    height: 350px;
+    background: radial-gradient(circle, rgba(37, 99, 235, 0.06) 0%, transparent 70%);
+    pointer-events: none;
+}
+
+.erp-hero-meta {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: 18px;
+}
+
+.erp-hero-title {
+    font-size: 13px;
+    font-weight: 800;
+    text-transform: uppercase;
+    color: var(--erp-blue-primary);
+    letter-spacing: 0.6px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.erp-hero-metric {
+    font-size: 38px;
+    font-weight: 900;
+    letter-spacing: -1px;
+    color: #0f172a;
+    margin: 8px 0;
+    font-variant-numeric: tabular-nums;
+}
+
+.erp-hero-subtext {
+    font-size: 13px;
+    color: #64748b;
+    font-weight: 500;
+}
+
+.erp-hero-stats-row {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 14px;
+    margin-top: 22px;
+    padding-top: 18px;
+    border-top: 1px solid #e2e8f0;
+}
+
+.erp-micro-stat {
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    padding: 12px 14px;
+    border-radius: var(--erp-radius-sm);
+    box-shadow: 0 1px 3px rgba(15, 23, 42, 0.02);
+}
+
+.erp-micro-stat span {
+    font-size: 11.5px;
+    color: #64748b;
+    display: block;
+    margin-bottom: 4px;
+    font-weight: 600;
+}
+
+.erp-micro-stat strong {
+    font-size: 16px;
+    font-weight: 800;
+    color: #0f172a;
+    direction: ltr;
+    display: inline-block;
+}
+
+/* Quick Action Launchpad Tiles */
+.erp-launchpad-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+}
+
+.erp-launch-tile {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 16px;
+    border-radius: var(--erp-radius-md);
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    text-decoration: none;
+    color: #0f172a;
+    transition: var(--erp-transition);
+}
+
+.erp-launch-tile:hover {
+    transform: translateY(-2px);
+    border-color: #93c5fd;
+    background: #f8fafc;
+    box-shadow: 0 4px 12px rgba(37, 99, 235, 0.06);
+}
+
+.erp-launch-icon {
+    width: 38px;
+    height: 38px;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 18px;
+    margin-bottom: 12px;
+}
+
+.erp-launch-tile strong {
+    font-size: 13.5px;
+    font-weight: 700;
+    margin-bottom: 2px;
+    color: #0f172a;
+}
+
+.erp-launch-tile span {
+    font-size: 11.5px;
+    color: #64748b;
+}
+
+/* Modern Tables inside Bento (Crisp Hospital Standard) */
+.erp-table-responsive {
+    width: 100%;
+    overflow-x: auto;
+}
+
+.erp-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13px;
+}
+
+.erp-table th {
+    text-align: right;
+    padding: 12px 14px;
+    color: #475569;
+    background: #f8fafc;
+    font-weight: 700;
+    font-size: 11.5px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    border-bottom: 1px solid #e2e8f0;
+}
+
+.erp-table td {
+    padding: 14px;
+    color: #1e293b;
+    border-bottom: 1px solid #f1f5f9;
+    vertical-align: middle;
+}
+
+.erp-table tr:last-child td {
+    border-bottom: none;
+}
+
+.erp-table tr:hover td {
+    background: #f8fafc;
+}
+
+/* Status Badges - Clinical Pastel */
+.erp-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 4px 10px;
+    border-radius: 20px;
+    font-size: 11.5px;
+    font-weight: 700;
+}
+
+.erp-badge-success {
+    background: #dcfce7;
+    color: #15803d;
+    border: 1px solid #bbf7d0;
+}
+
+.erp-badge-warning {
+    background: #fef3c7;
+    color: #b45309;
+    border: 1px solid #fde68a;
+}
+
+.erp-badge-danger {
+    background: #fee2e2;
+    color: #b91c1c;
+    border: 1px solid #fecaca;
+}
+
+.erp-badge-info {
+    background: #eff6ff;
+    color: #1d4ed8;
+    border: 1px solid #bfdbfe;
+}
+
+/* Responsive adjustments */
+@media (max-width: 1280px) {
+    .col-span-8, .col-span-7 { grid-column: span 12; }
+    .col-span-5, .col-span-4 { grid-column: span 6; }
+}
+
+@media (max-width: 900px) {
+    .erp-sidebar { display: none; }
+    .col-span-6, .col-span-4, .col-span-3 { grid-column: span 12; }
+}
+
+/* ==========================================================================
+   GLOBAL APP COMPONENT OVERRIDES (UNIFYING ALL PAGES TO HOSPITAL WHITE & BLUE)
+   ========================================================================== */
+
+/* Cards across all pages */
+.card {
+    background: #ffffff !important;
+    border: 1px solid #e2e8f0 !important;
+    border-radius: var(--erp-radius-md) !important;
+    box-shadow: var(--erp-shadow-sm) !important;
+    color: #0f172a !important;
+    padding: 22px !important;
+    margin-bottom: 20px !important;
+    transition: var(--erp-transition);
+}
+
+.card:hover {
+    box-shadow: var(--erp-shadow-md) !important;
+    border-color: #cbd5e1 !important;
+}
+
+.card-header {
+    border-bottom: 1px solid #f1f5f9 !important;
+    padding-bottom: 14px !important;
+    margin-bottom: 16px !important;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.card-header h3, .card-header h4 {
+    color: #0f172a !important;
+    font-weight: 800 !important;
+    font-size: 16px !important;
+}
+
+/* Page Headers across all pages */
+.page-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 24px !important;
+    padding-bottom: 14px;
+    border-bottom: 1px solid #e2e8f0;
+}
+
+.page-header h1 {
+    color: #0f172a !important;
+    font-size: 24px !important;
+    font-weight: 900 !important;
+    letter-spacing: -0.3px;
+    margin: 0 0 4px 0 !important;
+}
+
+.page-header .subtitle {
+    color: #64748b !important;
+    font-size: 13.5px !important;
+    margin: 0 !important;
+}
+
+/* Tables across all pages */
+table {
+    width: 100% !important;
+    border-collapse: collapse !important;
+    background: #ffffff !important;
+}
+
+table th {
+    background: #f8fafc !important;
+    color: #475569 !important;
+    font-weight: 800 !important;
+    font-size: 12px !important;
+    text-transform: uppercase !important;
+    letter-spacing: 0.5px !important;
+    padding: 12px 16px !important;
+    border-bottom: 1px solid #e2e8f0 !important;
+}
+
+table td {
+    padding: 14px 16px !important;
+    border-bottom: 1px solid #f1f5f9 !important;
+    color: #1e293b !important;
+    font-size: 13px !important;
+}
+
+table tr:hover td {
+    background: #f8fafc !important;
+}
+
+/* ==========================================================================
+   ENTERPRISE CLINICAL BUTTON SYSTEM (TRANSFORMED 2026 ARCHITECTURE)
+   ========================================================================== */
+.btn, .erp-btn, button:not(.close):not(.carousel-control), input[type="submit"], input[type="button"] {
+    border-radius: 11px !important;
+    font-family: var(--erp-font-main) !important;
+    font-weight: 700 !important;
+    font-size: 13px !important;
+    letter-spacing: -0.2px !important;
+    padding: 9px 18px !important;
+    cursor: pointer !important;
+    transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1) !important;
+    text-decoration: none !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    gap: 8px !important;
+    line-height: 1.4 !important;
+    box-sizing: border-box !important;
+    user-select: none !important;
+    position: relative !important;
+}
+
+.btn:active, .erp-btn:active, button:active {
+    transform: translateY(1px) scale(0.985) !important;
+}
+
+.btn:focus-visible, .erp-btn:focus-visible, button:focus-visible {
+    outline: none !important;
+    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.25) !important;
+}
+
+/* Primary Button - Medical Cobalt Glow */
+.btn-primary, .erp-btn-primary {
+    background: linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%) !important;
+    color: #ffffff !important;
+    border: 1px solid rgba(255, 255, 255, 0.18) !important;
+    box-shadow: 0 4px 14px -1px rgba(37, 99, 235, 0.38), inset 0 1px 0 rgba(255, 255, 255, 0.25) !important;
+}
+
+.btn-primary:hover, .erp-btn-primary:hover {
+    background: linear-gradient(135deg, #1d4ed8 0%, #1e40af 100%) !important;
+    transform: translateY(-1.5px) !important;
+    box-shadow: 0 8px 22px -2px rgba(37, 99, 235, 0.48), inset 0 1px 0 rgba(255, 255, 255, 0.3) !important;
+    color: #ffffff !important;
+}
+
+/* Secondary / Outline Button - Porcelain Clinical Card */
+.btn-outline, .btn-secondary, .btn-default, .erp-btn-outline {
+    background: #ffffff !important;
+    border: 1px solid #cbd5e1 !important;
+    color: #1e293b !important;
+    box-shadow: 0 1px 3px rgba(15, 23, 42, 0.05), inset 0 1px 0 rgba(255, 255, 255, 0.8) !important;
+}
+
+.btn-outline:hover, .btn-secondary:hover, .btn-default:hover, .erp-btn-outline:hover {
+    background: #f8fafc !important;
+    border-color: #93c5fd !important;
+    color: #2563eb !important;
+    transform: translateY(-1.5px) !important;
+    box-shadow: 0 4px 14px rgba(37, 99, 235, 0.1) !important;
+}
+
+/* Success Button - Emerald Medical Grade */
+.btn-success, .erp-btn-success {
+    background: linear-gradient(135deg, #10b981 0%, #059669 100%) !important;
+    color: #ffffff !important;
+    border: 1px solid rgba(255, 255, 255, 0.18) !important;
+    box-shadow: 0 4px 14px -1px rgba(16, 185, 129, 0.38), inset 0 1px 0 rgba(255, 255, 255, 0.25) !important;
+}
+
+.btn-success:hover, .erp-btn-success:hover {
+    background: linear-gradient(135deg, #059669 0%, #047857 100%) !important;
+    transform: translateY(-1.5px) !important;
+    box-shadow: 0 8px 22px -2px rgba(16, 185, 129, 0.48) !important;
+    color: #ffffff !important;
+}
+
+/* Danger Button - Crimson Alert */
+.btn-danger, .erp-btn-danger {
+    background: linear-gradient(135deg, #ef4444 0%, #dc2626 100%) !important;
+    color: #ffffff !important;
+    border: 1px solid rgba(255, 255, 255, 0.18) !important;
+    box-shadow: 0 4px 14px -1px rgba(239, 68, 68, 0.38), inset 0 1px 0 rgba(255, 255, 255, 0.25) !important;
+}
+
+.btn-danger:hover, .erp-btn-danger:hover {
+    background: linear-gradient(135deg, #dc2626 0%, #b91c1c 100%) !important;
+    transform: translateY(-1.5px) !important;
+    box-shadow: 0 8px 22px -2px rgba(239, 68, 68, 0.48) !important;
+    color: #ffffff !important;
+}
+
+/* Warning Button - Amber Alert */
+.btn-warning, .erp-btn-warning {
+    background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%) !important;
+    color: #ffffff !important;
+    border: 1px solid rgba(255, 255, 255, 0.18) !important;
+    box-shadow: 0 4px 14px -1px rgba(245, 158, 11, 0.38) !important;
+}
+
+.btn-warning:hover, .erp-btn-warning:hover {
+    background: linear-gradient(135deg, #d97706 0%, #b45309 100%) !important;
+    transform: translateY(-1.5px) !important;
+    box-shadow: 0 8px 22px -2px rgba(245, 158, 11, 0.48) !important;
+    color: #ffffff !important;
+}
+
+/* Info Button - Cyan */
+.btn-info, .erp-btn-info {
+    background: linear-gradient(135deg, #0284c7 0%, #0369a1 100%) !important;
+    color: #ffffff !important;
+    border: 1px solid rgba(255, 255, 255, 0.18) !important;
+    box-shadow: 0 4px 14px -1px rgba(2, 132, 199, 0.38) !important;
+}
+
+/* Button Size Variations */
+.btn-sm, .erp-btn-sm {
+    padding: 6px 13px !important;
+    font-size: 12px !important;
+    border-radius: 9px !important;
+    gap: 6px !important;
+}
+
+.btn-lg, .erp-btn-lg {
+    padding: 13px 26px !important;
+    font-size: 15px !important;
+    border-radius: 13px !important;
+    gap: 10px !important;
+}
+
+.btn-pill, .erp-btn-pill {
+    border-radius: 9999px !important;
+}
+
+/* SVG Vector Icons inside Buttons */
+.btn svg, .erp-btn svg, button svg, a.btn svg {
+    width: 16px;
+    height: 16px;
+    stroke-width: 2.2;
+    flex-shrink: 0;
+    vertical-align: middle;
+    transition: transform 0.18s ease;
+}
+
+.btn:hover svg, .erp-btn:hover svg {
+    transform: scale(1.1);
+}
+
+.btn-sm svg, .erp-btn-sm svg {
+    width: 14px;
+    height: 14px;
+    stroke-width: 2.2;
+}
+
+.btn-lg svg, .erp-btn-lg svg {
+    width: 19px;
+    height: 19px;
+}
+
+/* Micro-Chip for Icons inside luxury buttons */
+.erp-btn-chip {
+    width: 22px;
+    height: 22px;
+    border-radius: 6px;
+    background: rgba(255, 255, 255, 0.18);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* Form inputs across all pages */
+.form-control, input[type="text"], input[type="number"], input[type="date"], select, textarea {
+    background: #ffffff !important;
+    border: 1px solid #cbd5e1 !important;
+    border-radius: 8px !important;
+    padding: 10px 14px !important;
+    font-size: 13.5px !important;
+    color: #0f172a !important;
+    font-family: var(--erp-font-main) !important;
+    transition: var(--erp-transition) !important;
+}
+
+.form-control:focus, input:focus, select:focus, textarea:focus {
+    border-color: var(--erp-blue-primary) !important;
+    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12) !important;
+    outline: none !important;
+    background: #ffffff !important;
+}
+
+/* Badges across all pages */
+.badge {
+    padding: 4px 10px !important;
+    border-radius: 20px !important;
+    font-size: 11.5px !important;
+    font-weight: 700 !important;
+}
+
+.badge-success {
+    background: #dcfce7 !important;
+    color: #15803d !important;
+}
+
+.badge-danger {
+    background: #fee2e2 !important;
+    color: #b91c1c !important;
+}
+
+.badge-warning {
+    background: #fef3c7 !important;
+    color: #b45309 !important;
+}
+
+.badge-info {
+    background: #eff6ff !important;
+    color: #1d4ed8 !important;
+}
+
