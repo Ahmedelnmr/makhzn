@@ -21,7 +21,3 @@ php\php.exe cli_migrate.php
 ## Note
 
 The repository also contains runtime files (`debug.log`, `webcache/`, `settings.json`) that should be removed and added to `.gitignore`.
-
-## Author
-
-Ahmed Elnmr, https://github.com/Ahmedelnmr
